@@ -229,7 +229,7 @@ button,a,input,select{font:inherit}
     <div class="intro">
       <div class="letter">
         <h2 id="h-intro">PROFESSIONAL INTRODUCTION</h2>
-        <p>I am a Financial Analyst at Navibank Securities, specializing in macroeconomic analysis, sector research and financial modeling. My background combines CFA Level II and ACCA (Corporate Management) training, a Master's program in Finance and Banking, and professional experience across securities, social impact investment and banking.</p>
+        <p>I work as Analyst, Proprietary Trading at Navibank Securities JSC (NVS), specializing in macroeconomic analysis, sector research and financial modeling. My background combines CFA Level II and ACCA (Corporate Management) training, a Master's program in Finance and Banking, and professional experience across securities, social impact investment and banking.</p>
         <p>Through my academic and professional work, I have built a solid track record in financial research:</p>
         <ul>
           <li><b>Equity Valuation &amp; Sector Research:</b> Comprehensive coverage across Steel, Oil &amp; Gas, and Construction sectors using DCF, Comps, and SOTP valuation frameworks.</li>
@@ -251,7 +251,7 @@ button,a,input,select{font:inherit}
         <div class="spacer"></div>
         <div class="sh">Additional Information</div>
         <dl>
-          <div class="r"><dt>Current Role</dt><dd>Junior Analyst @NVS<br>Ex - @MSB, CSIP, CKGVietnam</dd></div>
+          <div class="r"><dt>Current Role</dt><dd>Analyst, Proprietary Trading @NVS<br>Ex - @MSB, CSIP, CKGVietnam</dd></div>
           <div class="r"><dt>Areas of Expertise</dt><dd>Equity Research/Investment Analysis<br>Financial Modeling and Valuation Analysis<br>Financial Planning and Analysis<br>Corporate Finance<br>Quantitative Portfolio Management</dd></div>
           <div class="r"><dt>Certifications</dt><dd>Investment Banking Program<br>Investment Management<br>IELTS at B2 Level</dd></div>
           <div class="r"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/norwaynguyen" target="_blank" rel="noopener">www.linkedin.com/in/norwaynguyen</a></dd></div>
@@ -355,7 +355,7 @@ button,a,input,select{font:inherit}
 {
 /* ================= CONTENT DATA (edit here) ================= */
 const DATA = {
-  jobs: [ /* order follows the PDF */
+  jobs: [ /* listed oldest first; rendered newest first */
     {when:"Nov 2025 – Jan 2026", title:"Credit Compliance Intern", org:"Vietnam Maritime Commercial Bank (MSB)",
      secs:[["Post-Approval Review & Archiving","Conducted post-approval audits across all credit dossiers following official management authorization. Compiled and verified that all documentation remained complete and legally valid prior to final filing and archiving in strict compliance with internal bank policies."]]},
     {when:"Jan 2026 – Apr 2026", title:"Finance Corporate Intern", org:"Centre for Social Initiatives Promotion (CSIP)", sub:"Investment Analysis line — Investment Department, in partnership with CSIP Social Fund and Én Xanh Social Fund",
@@ -406,7 +406,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 DATA.docs.forEach(d=>{d.sector=d.sector||SECTOR[d.ticker]||"Macroeconomics";d.type=DATA.folders.find(f=>f.id===d.folder).type});
 
 /* ================= RENDER ================= */
-$("#jobs").innerHTML=DATA.jobs.map(j=>`<details class="job ${j.current?"cur":""}" ${j.current?"open":""}>
+$("#jobs").innerHTML=[...DATA.jobs].reverse().map(j=>`<details class="job ${j.current?"cur":""}" ${j.current?"open":""}>
 <summary><div><span class="when">${esc(j.when)}</span><h3>${esc(j.title)}${j.current?'<span class="tag">Current</span>':""}</h3><div class="org">${esc(j.org)}${j.sub?" · "+esc(j.sub):""}</div></div><span class="tog"></span></summary>
 <div class="body">${j.secs.map(([h,p])=>`<div class="sec"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("")}
 ${j.cov?`<div class="sec"><b>Coverage</b>${j.cov.map(([s,t])=>`<div style="font-size:14px;margin-top:6px"><span style="color:var(--muted)">${esc(s)}:</span> ${t.split(" ").map(x=>`<span class="tk">${esc(x)}</span>`).join("")}</div>`).join("")}</div>`:""}</div></details>`).join("");
