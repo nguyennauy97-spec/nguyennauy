@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Na Uy — Equity Research</title>
+<meta name="description" content="Nguyen Na Uy — Financial Analyst and Equity Research Analyst in Ho Chi Minh City. Macro and monetary research, sector coverage, financial modeling and valuation (DCF, Comps, SOTP).">
+<meta property="og:title" content="Nguyen Na Uy — Financial Analyst | Equity Research">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: institutional research house, calm and exact.
+   IDEA: the PDF's 16:9 profile deck — fixed left rail (photo, menu, contact), one page per menu item.
+   PICTURE: each page is its own sheet; Introduction pairs the cover letter with a slate profile table.
+   COLOUR and TYPE: navy #14243A, slate #526985, white, light gray #F3F5F8, restrained gold; IBM Plex Sans.
+   LAYOUT: 280px rail + page pane; on phones the rail becomes a top bar with a scrolling menu. */
+:root{color-scheme:light dark;
+--navy:#14243A;--slate:#526985;--gold:#B8955A;--gold-soft:light-dark(#F5EEE2,#2A2418);
+--bg:light-dark(#FFFFFF,#0E1826);--alt:light-dark(#F3F5F8,#121F31);--card:light-dark(#FFFFFF,#16263B);
+--ink:light-dark(#14243A,#E7ECF3);--muted:light-dark(#526985,#9AABC2);--line:light-dark(#DDE3EB,#24364F);
+--tbl:light-dark(#E6EAF0,#1A2B42);--shadow:0 1px 2px rgba(20,36,58,.06),0 8px 24px rgba(20,36,58,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--alt);color:var(--ink);font:16px/1.6 "IBM Plex Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.15;text-wrap:balance}
+h3{font-size:17px;line-height:1.35}
+.mono,.tk,.when{font-family:"IBM Plex Mono",ui-monospace,monospace}
+button,a,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- SHELL ---------- */
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+.photo{margin:28px 28px 18px;aspect-ratio:4/5;border:1px dashed rgba(255,255,255,.3);display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.55);font-size:12px;background:rgba(255,255,255,.03)}
+.photo b{display:block;font:500 28px "IBM Plex Mono",monospace;color:var(--gold);margin-bottom:6px}
+.who{padding:0 28px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.who strong{display:block;font-size:18px;font-weight:600}
+.who span{font-size:13px;color:#AEBBCC}
+.menu{display:flex;flex-direction:column;padding:12px 0}
+.menu a{display:flex;align-items:center;min-height:46px;padding:0 28px;text-decoration:none;color:rgba(255,255,255,.72);font-size:15px;border-left:3px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.menu a.on{color:#fff;background:var(--slate);border-left-color:var(--gold)}
+.rcontact{margin-top:auto;padding:18px 28px 24px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.7;color:#AEBBCC}
+.rcontact b{display:block;color:var(--gold);font-weight:500;font-size:12px;margin-bottom:4px}
+.rcontact a{color:#fff;text-decoration:none;overflow-wrap:anywhere}.rcontact a:hover{text-decoration:underline}
+.pane{padding:clamp(20px,3vw,40px)}
+.page{display:none;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:4px;max-width:1180px;min-height:calc(100vh - 80px);margin:0 auto;padding:clamp(24px,4vw,52px)}
+.page.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:clamp(26px,3vw,36px)}
+.ph .kick{display:block;font-size:13px;font-weight:500;color:var(--gold);margin-bottom:6px}
+.ph .pg{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--slate)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14243A}.btn.gold:hover{background:#C9A86F}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tk{display:inline-block;font-size:12px;font-weight:500;padding:2px 7px;border:1px solid var(--line);border-radius:2px;margin:0 4px 4px 0}
+
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.photo{margin:20px 20px 14px}.who,.rcontact{padding-left:20px;padding-right:20px}.menu a{padding:0 20px;font-size:14px}}
+@media(max-width:600px){
+ .app{grid-template-columns:132px minmax(0,1fr)}
+ .photo{margin:12px;font-size:10px}.photo b{font-size:18px}
+ .who{padding:0 12px 12px}.who strong{font-size:14px}.who span{display:none}
+ .menu a{padding:8px 10px;font-size:13px;line-height:1.25;min-height:48px}
+ .rcontact{display:none}
+ .pane{padding:8px}.page{padding:18px 14px;min-height:0}
+}
+/* ---------- INTRODUCTION ---------- */
+.pane{container-type:inline-size}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:stretch}
+.letter h2{font-size:22px;letter-spacing:.02em;padding-bottom:8px;border-bottom:2px solid var(--navy);margin-bottom:16px}
+:root[data-theme=dark] .letter h2{border-color:var(--slate)}
+.letter p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.letter ul{margin:0 0 14px;padding-left:44px;list-style:square}.letter li{margin-bottom:8px;text-align:justify}
+.letter li::marker{color:var(--navy)}
+.letter b,.letter li b{font-weight:600}
+.letter a{color:var(--slate);font-style:italic;font-weight:500}
+.letter .sig{margin-top:20px}.letter .sig strong{display:block;margin-top:10px;font-weight:600}
+.ptable{--pl:light-dark(#DCE0E7,#1F2C3E);--pd:light-dark(#B5BBC9,#2E3D54);--pi:light-dark(#141518,#E7ECF3);background:var(--pl);color:var(--pi);align-self:stretch;font-size:14px}
+.ptable .sh{text-align:center;font-weight:700;padding:7px 10px;border-bottom:2px solid light-dark(#7F8185,#526985)}
+.ptable dl{margin:0}
+.ptable .r{display:grid;grid-template-columns:118px minmax(0,1fr);background:var(--pl);border-bottom:1px solid light-dark(#C9CED8,#2A3A52)}
+.ptable .r:nth-child(odd){background:var(--pd)}
+.ptable dt{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;font-weight:700;line-height:1.3}
+.ptable dd{margin:0;padding:8px 10px;text-align:center;line-height:1.45;overflow-wrap:anywhere}
+.ptable dd a{color:light-dark(#1F3A5F,#C9D6E8);text-decoration:underline}
+.ptable .spacer{min-height:64px}
+@container (max-width:780px){.intro{grid-template-columns:minmax(0,1fr)}.ptable .spacer{min-height:0}}
+@container (max-width:400px){.ptable .r{grid-template-columns:minmax(0,1fr)}.letter ul{padding-left:18px}}
+@container (max-width:560px){.letter p,.letter li{text-align:left}}
+
+/* ---------- EDUCATION ---------- */
+.elist{border-left:1px solid var(--line);margin-left:6px}
+.erow{position:relative;padding:0 0 30px 32px}
+.erow::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--slate)}
+.erow.now::before{background:var(--gold);border-color:var(--gold)}
+.when{font-size:13px;font-weight:500;color:var(--muted)}
+.erow h3{font-size:19px;margin:4px 0 2px}
+.org{color:var(--muted);font-size:15px}
+.badge{display:inline-block;font-size:12px;font-weight:500;padding:3px 9px;border-radius:2px;margin-top:10px;background:var(--gold-soft);color:light-dark(#8A6A32,#D9BC88)}
+
+/* ---------- EXPERIENCE ---------- */
+.xp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.note{align-self:start;position:sticky;top:24px;background:var(--alt);border-radius:4px;padding:18px}
+.note b{display:block;font-size:13px;color:var(--gold);font-weight:500;margin-bottom:10px}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.job{border:1px solid var(--line);border-radius:4px;margin-bottom:14px;background:var(--card);transition:box-shadow .2s}
+.job:hover{box-shadow:var(--shadow)}
+.job.cur{border-left:3px solid var(--gold)}
+.job summary{list-style:none;cursor:pointer;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.job summary::-webkit-details-marker{display:none}
+.job .tag{font-size:11px;font-weight:500;padding:2px 7px;margin-left:8px;background:var(--gold-soft);color:light-dark(#8A6A32,#D9BC88);border-radius:2px;vertical-align:middle}
+.job .tog{font-size:12px;color:var(--slate);grid-column:2;justify-self:end}
+.job[open] .tog::after{content:"Collapse −"}.job:not([open]) .tog::after{content:"Expand +"}
+.job .body{padding:4px 22px 20px;border-top:1px solid var(--line)}
+.job .sec{margin-top:14px}
+.job .sec b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.job .sec p{margin:0;font-size:15px}
+@media(max-width:900px){.xp{grid-template-columns:minmax(0,1fr)}.note{position:static}.note ul{display:flex;flex-wrap:wrap;gap:6px}.note li{border:1px solid var(--line);padding:4px 10px;border-radius:2px}}
+@media(max-width:560px){.job summary{grid-template-columns:minmax(0,1fr)}.job .tog{grid-column:1;justify-self:start}}
+
+/* ---------- CERTIFICATE & SKILL ---------- */
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cs h3.t{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:10px}
+.certs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.certs li b{font-weight:500}
+.certs small{grid-column:1;color:var(--muted);font-size:13.5px}
+.st{grid-column:2;grid-row:1/3;align-self:start;font-size:12px;font-weight:500;padding:3px 8px;border:1px solid var(--line);border-radius:2px;white-space:nowrap;color:var(--muted)}
+.st.ok{border-color:var(--gold);background:var(--gold-soft);color:light-dark(#8A6A32,#D9BC88)}
+.skg+.skg{margin-top:26px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:9px 0}
+.sk em{font-style:normal;font-size:13px;color:var(--muted)}
+.bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--slate);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar i.adv{background:var(--gold)}
+@media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- PORTFOLIO ---------- */
+.pintro p{margin:0 0 10px}
+.pintro b{font-weight:600}
+.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 26px}
+.scope div{border:1px solid var(--line);border-radius:4px;padding:16px 18px;background:var(--alt)}
+.scope strong{display:block;font-size:28px;font-weight:500;color:var(--gold);line-height:1.1}
+.scope span{font-size:14px}
+.fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:58px;padding:12px 22px;margin-bottom:10px;background:var(--slate);color:#fff;border-radius:3px;transition:background .2s,transform .2s}
+.fbtn:hover{background:var(--navy);transform:translateX(3px)}
+.fbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fbtn .fid{font:500 13px "IBM Plex Mono",monospace;color:#E6D3B0}
+.fbtn em{font-style:normal;font-size:13px;color:#C9D3E0}
+.ext{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.ext p{margin:0;color:var(--muted);font-size:14px}
+/* folder library */
+.back{margin-bottom:18px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;background:var(--alt);border-radius:4px;margin-bottom:18px}
+.tools label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.tools input,.tools select{width:100%;min-height:44px;padding:0 12px;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rc{border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--card);transition:border-color .2s}
+.rc:hover{border-color:var(--slate)}
+.rc .top{display:flex;justify-content:space-between;align-items:center}
+.rc .top .tk{border-color:var(--navy);margin:0}
+.phl{font-size:11px;font-weight:500;padding:2px 7px;border:1px dashed var(--muted);color:var(--muted);border-radius:2px}
+.rc h3{font-size:15.5px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:13px;margin:0}
+.meta dt{color:var(--muted)}.meta dd{margin:0}
+.rc .acts{display:flex;gap:8px;margin-top:auto}
+.rc .acts .btn{flex:1;min-height:40px;font-size:13px;padding:0 10px}
+.state{padding:44px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:4px}
+.state b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.skel{height:180px;border-radius:4px;background:linear-gradient(90deg,var(--alt),var(--line),var(--alt));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.count{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* ---------- PERSONAL INFORMATION ---------- */
+.pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pi dl{margin:0;border-top:1px solid var(--line)}
+.pi .r{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.pi dt{color:var(--muted);font-size:14px}.pi dd{margin:0;overflow-wrap:anywhere}
+.cbox{background:var(--navy);color:#fff;border-radius:4px;padding:28px}
+.cbox h3{font-size:22px}.cbox p{color:#C9D3E0;margin:8px 0 20px}
+.cbox .acts{display:flex;flex-wrap:wrap;gap:10px}
+.cbox .btn:not(.gold){background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.toast{min-height:20px;margin-top:12px;font-size:13px;color:var(--gold)}
+@media(max-width:900px){.pi{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pi .r{grid-template-columns:minmax(0,1fr);gap:2px}}
+.foot{max-width:1180px;margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;color:var(--muted);padding:0 4px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,18,30,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);max-width:540px;width:100%;border-radius:4px;border:1px solid var(--line)}
+.mbox header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mbox .pv{margin:18px;min-height:220px;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;padding:16px;background:var(--alt)}
+.x{background:none;border:0;color:var(--ink);font-size:22px;width:44px;height:44px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="photo" role="img" aria-label="ID photo placeholder"><div><b>NU</b>ID photo<br>placeholder</div></div>
+    <div class="who"><strong>Nguyen Na Uy</strong><span>Financial Analyst | Equity Research | Investment Analysis</span></div>
+    <nav class="menu" id="menu" aria-label="Pages">
+      <a href="#introduction">Introduction</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Working Experience</a>
+      <a href="#certificates">Certificate &amp; Skill</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#personal">Personal Information</a>
+    </nav>
+    <div class="rcontact">
+      <b>CONTACT</b>
+      Mail: <a href="mailto:nguyennauy25042003@gmail.com">nguyennauy25042003@gmail.com</a><br>
+      Phone: <a href="tel:+84898371128">0898 371 128</a><br>
+      LinkedIn: <a href="https://www.linkedin.com/in/norwaynguyen" target="_blank" rel="noopener">norwaynguyen</a><br>
+      Ho Chi Minh City
+    </div>
+  </aside>
+
+  <main class="pane">
+
+  <!-- 1. INTRODUCTION -->
+  <section class="page" id="p-introduction" aria-labelledby="h-intro">
+    <div class="intro">
+      <div class="letter">
+        <h2 id="h-intro">COVER LETTER</h2>
+        <p>Dear Hiring Manager,</p>
+        <p>I am writing to apply for the Research Analyst position. Bringing solid experience from Navibank Securities alongside CFA Level II, ACCA (Corporate Management), Master's degree in Finance, I specialize in macroeconomic analysis, sector research, and financial modeling.</p>
+        <p>Over my academic and professional tenure, I have established a proven track record in financial research:</p>
+        <ul>
+          <li><b>Equity Valuation &amp; Sector Research:</b> Executed comprehensive coverage across Steel, Oil &amp; Gas, and Construction sectors using DCF, Comps, and SOTP valuation frameworks.</li>
+          <li><b>Analytical Output:</b> Authored 30+ research reports and engineered 6+ multi-scenario financial valuation models.</li>
+          <li><b>Technical Credentials:</b> Advanced proficiency in financial modeling, macro VBA, and progress toward top professional qualifications (CFA &amp; ACCA).</li>
+        </ul>
+        <p>You may access a complete portfolio of my valuation models and industry coverage via my [<a href="#portfolio">Analytical Portfolio</a>].</p>
+        <p>I welcome the opportunity to discuss how my skill set can support your investment research and decision-making processes. Thank you for your consideration.</p>
+        <div class="sig">Sincerely,<strong>Nguyen Na Uy</strong></div>
+      </div>
+      <aside class="ptable" aria-label="Profile">
+        <div class="sh">Profile</div>
+        <dl>
+          <div class="r"><dt>Prepared by</dt><dd>Nguyen Na Uy</dd></div>
+          <div class="r"><dt>Qualifications</dt><dd>BSc in Finance at Toulon University<br>MSc in Finance at Banking University<br>CFA Program Level I - Passed<br>ACCA, paper passed: F2, F5 | F7, E4<br>CFA Level II Candidate<br>CFI Program</dd></div>
+          <div class="r"><dt>Email</dt><dd><a href="mailto:nguyennauy25042003@gmail.com">nguyennauy25042003@gmail.com</a></dd></div>
+          <div class="r"><dt>Analytical Portfolio</dt><dd><a href="https://nauy.bolt.host/" target="_blank" rel="noopener">https://nauy.bolt.host/</a></dd></div>
+        </dl>
+        <div class="spacer"></div>
+        <div class="sh">Additional Information</div>
+        <dl>
+          <div class="r"><dt>Current Role</dt><dd>Junior Analyst @NVS<br>Ex - @MSB, CSIP, CKGVietnam</dd></div>
+          <div class="r"><dt>Areas of Expertise</dt><dd>Equity Research/Investment Analysis<br>Financial Modeling and Valuation Analysis<br>Financial Planning and Analysis<br>Corporate Finance<br>Quantitative Portfolio Management</dd></div>
+          <div class="r"><dt>Certifications</dt><dd>Investment Banking Program<br>Investment Management<br>IELTS at B2 Level</dd></div>
+          <div class="r"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/norwaynguyen" target="_blank" rel="noopener">www.linkedin.com/in/norwaynguyen</a></dd></div>
+          <div class="r"><dt>Location</dt><dd>HCMC</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. EDUCATION -->
+  <section class="page" id="p-education" aria-labelledby="h-edu">
+    <div class="ph"><div><span class="kick">Education</span><h2 id="h-edu">Academic background</h2></div><span class="pg">02 / 06</span></div>
+    <div class="elist">
+      <div class="erow"><span class="when">2021 – 2025</span><h3>Bachelor of Finance and Banking</h3><div>Toulon University</div><div class="org">International Program of Saigon International School of Business – Banking University</div><span class="badge">High Distinction — Mathématiques Financières and Corporate Finance</span></div>
+      <div class="erow now"><span class="when">2026 – Present</span><h3>Master in Finance and Banking</h3><div>Ho Chi Minh University of Banking</div><span class="badge">In progress</span></div>
+      <div class="erow"><span class="when">Additional learning</span><h3>CFA Level II | Salt-Solutions Program</h3><div class="org">Professional exam preparation</div><span class="badge">Completed the Learning Program</span></div>
+    </div>
+  </section>
+
+  <!-- 3. WORKING EXPERIENCE -->
+  <section class="page" id="p-experience" aria-labelledby="h-xp">
+    <div class="ph"><div><span class="kick">Working Experience</span><h2 id="h-xp">Professional experience</h2></div><span class="pg">03 / 06</span></div>
+    <div class="xp">
+      <aside class="note"><b>Sector coverage</b><ul><li>Macroeconomics</li><li>Monetary Market</li><li>Steel Industry</li><li>Oil &amp; Gas Industry</li><li>Construction &amp; Infrastructure</li></ul></aside>
+      <div id="jobs"></div>
+    </div>
+  </section>
+
+  <!-- 4. CERTIFICATE & SKILL -->
+  <section class="page" id="p-certificates" aria-labelledby="h-cs">
+    <div class="ph"><div><span class="kick">Certificate &amp; Skill</span><h2 id="h-cs">Certifications and skills</h2></div><span class="pg">04 / 06</span></div>
+    <div class="cs">
+      <div><h3 class="t">Certificate</h3><ul class="certs" id="certs"></ul></div>
+      <div><h3 class="t">Skill</h3><div id="skills"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. PORTFOLIO -->
+  <section class="page" id="p-portfolio" aria-labelledby="h-pf">
+    <div class="ph"><div><span class="kick">Portfolio</span><h2 id="h-pf">Personal project — Analytical Portfolio</h2></div><span class="pg">05 / 06</span></div>
+    <div id="pfHome">
+      <div class="pintro">
+        <p><b>Equity Research Analysis and Financial Modelling</b> (self-study and DIY).</p>
+        <p>Sector coverage: Macroeconomics | Banking | Port &amp; Logistics | Energy | Construction &amp; Building Materials</p>
+      </div>
+      <div class="scope">
+        <div><strong>30+</strong><span>Equity Research Reports: Macroeconomics, Monthly Macro-E Reports, HPG, MBB, GMD, CTD, VCG, VPB, GEX, FPT, PLX, OIL and others.</span></div>
+        <div><strong>6+</strong><span>Financial Modelling and Valuation Analysis: HPG, MBB, GMD, FPT, Portfolio Analysis and others.</span></div>
+      </div>
+      <div id="folderBtns"></div>
+      <div class="ext"><p>Full analytical portfolio of valuation models and industry coverage.</p><a class="btn" href="https://nauy.bolt.host/" target="_blank" rel="noopener">Open nauy.bolt.host ↗</a></div>
+    </div>
+    <div id="pfFolder" hidden>
+      <button class="btn back" id="backBtn" type="button">← Back to Portfolio</button>
+      <h3 id="fTitle" style="font-size:22px;margin-bottom:4px"></h3>
+      <p id="fDesc" style="margin:0 0 18px;color:var(--muted)"></p>
+      <div class="tools">
+        <div><label for="q">Search ticker or title</label><input id="q" type="search" placeholder="e.g. HPG, macro" autocomplete="off"></div>
+        <div><label for="fs">Sector</label><select id="fs"></select></div>
+        <div><label for="ft">Document type</label><select id="ft"></select></div>
+      </div>
+      <div id="results" aria-live="polite"></div>
+      <div class="count" id="count"></div>
+    </div>
+  </section>
+
+  <!-- 6. PERSONAL INFORMATION -->
+  <section class="page" id="p-personal" aria-labelledby="h-pi">
+    <div class="ph"><div><span class="kick">Personal Information</span><h2 id="h-pi">Contact details</h2></div><span class="pg">06 / 06</span></div>
+    <div class="pi">
+      <dl>
+        <div class="r"><dt>Name</dt><dd>Nguyen Na Uy</dd></div>
+        <div class="r"><dt>Location</dt><dd>Ho Chi Minh City, Vietnam</dd></div>
+        <div class="r"><dt>Email</dt><dd><a href="mailto:nguyennauy25042003@gmail.com">nguyennauy25042003@gmail.com</a></dd></div>
+        <div class="r"><dt>Phone</dt><dd><a href="tel:+84898371128">0898 371 128</a></dd></div>
+        <div class="r"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/norwaynguyen" target="_blank" rel="noopener">linkedin.com/in/norwaynguyen</a></dd></div>
+        <div class="r"><dt>Portfolio</dt><dd><a href="https://nauy.bolt.host/" target="_blank" rel="noopener">nauy.bolt.host</a></dd></div>
+      </dl>
+      <div class="cbox">
+        <h3>Get in touch</h3>
+        <p>Open to discussing research analyst, equity research and investment analysis opportunities.</p>
+        <div class="acts">
+          <a class="btn gold" href="mailto:nguyennauy25042003@gmail.com">Email me</a>
+          <button class="btn" id="copyBtn" type="button">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/norwaynguyen" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><span>Nguyen Na Uy | Financial Analyst &amp; Equity Research · Ho Chi Minh City, Vietnam</span><span>© <span id="yr"></span></span></div>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox"><header><h3 id="mTitle">Preview</h3><button class="x" id="mClose" aria-label="Close">×</button></header><div class="pv" id="mBody"></div></div>
+</div>
+
+<script>
+{
+/* ================= CONTENT DATA (edit here) ================= */
+const DATA = {
+  jobs: [ /* order follows the PDF */
+    {when:"Nov 2025 – Jan 2026", title:"Credit Compliance Intern", org:"Vietnam Maritime Commercial Bank (MSB)",
+     secs:[["Post-Approval Review & Archiving","Conducted post-approval audits across all credit dossiers following official management authorization. Compiled and verified that all documentation remained complete and legally valid prior to final filing and archiving in strict compliance with internal bank policies."]]},
+    {when:"Jan 2026 – Apr 2026", title:"Finance Corporate Intern", org:"Centre for Social Initiatives Promotion (CSIP)", sub:"Investment Analysis line — Investment Department, in partnership with CSIP Social Fund and Én Xanh Social Fund",
+     secs:[["Deal Analysis","Modeled financials and cash flow for two digital agri-tech start-up deals of US$200K, assessing financial leverage, capital efficiency and quantifying social impact."]]},
+    {when:"Apr 2026 – Sep 2026", title:"Investment Analyst Intern", org:"CKGVietnam Company",
+     secs:[["Macroeconomic & Monetary Market Research","Authored over 6 monthly research reports and over 3 thematic deep-dives focusing on macroeconomic trends and monetary policy dynamics."]],
+     cov:[["Steel Industry | Materials","HPG HSG NKG"],["Construction & Infrastructure","CTD VCG VGC HHV"]]},
+    {when:"Sep 2026 – Present", title:"Analyst, Proprietary Trading", org:"Navibank Securities JSC (NVS)", sub:"A subsidiary of Saigon Invest Group", current:true,
+     secs:[["Strategic Research","Delivered strategic research reports tailored for institutional investors, internal investment committees, and ecosystem entities within Saigon Invest Group (SGI) and SGI Capital."],
+           ["Macroeconomic & Monetary Research","Spearheaded the end-to-end macroeconomic analysis workflow."],
+           ["Sector & Equity Coverage","Managed full-cycle equity research operations, including financial data modeling, industry dynamic tracking, and multi-methodology corporate valuation (DCF, Comps, SOTP)."],
+           ["Steel Industry | Materials","Executed comprehensive coverage and regular update notes for leading players."],
+           ["Oil & Gas Industry | Energy","Conducted full-spectrum valuation modeling and fundamental tracking across midstream and downstream value chains."]],
+     cov:[["Steel","HPG HSG NKG"],["Oil & Gas","PLX OIL PVT PVS PVD BSR"]]}
+  ],
+  certs: [
+    {name:"IELTS | B2 Level", by:"British Council of Ho Chi Minh City", st:"B2"},
+    {name:"Corporate Finance Program", by:"Corporate Finance Institute (CFI)", st:"Completed", ok:1},
+    {name:"CFA Level I", by:"CFA Institute · Salt-Solutions Program · Score 1805/1900", st:"Passed", ok:1},
+    {name:"CFA Level II", by:"Salt-Solutions Program", st:"Program completed", ok:1},
+    {name:"ACCA Trainee — Corporate Finance & Management (FP&A)", by:"Passed F2, F5 · Expected E4, E5 in Nov 2027", st:"In progress"},
+    {name:"Investment Banking Program", by:"J.P. Morgan Chase", st:"Completed", ok:1}
+  ],
+  skills: {
+    "Financial analysis":[["Financial Modeling","Advanced"],["Valuation Analysis","Advanced"],["Technical Analysis","Advanced"],["Portfolio Analysis","Intermediate"],["M&A Analysis (proforma model)","Basic"]],
+    "Technical skills":[["Microsoft Excel","Advanced"],["Microsoft PowerPoint","Intermediate"],["Macro VBA","Basic"],["Python for Finance","Basic"]]
+  },
+  folders: [
+    {id:"A", name:"Equity Research", desc:"Company and sector research reports.", type:"Equity Research Report"},
+    {id:"B", name:"Financial Models & Valuation", desc:"DCF, Comps and SOTP models and portfolio analysis.", type:"Financial Model"},
+    {id:"C", name:"Macroeconomic & Sector Research", desc:"Monthly macro reports, monetary and thematic research.", type:"Macro / Sector Report"}
+  ],
+  /* Placeholders — replace with real files: add file:"files/HPG.pdf", date:"2026-10-15" */
+  docs: [
+    ...["HPG","MBB","GMD","CTD","VCG","VPB","GEX","FPT","PLX","OIL"].map(t=>({folder:"A",ticker:t,title:`${t} — Equity Research Report`})),
+    ...["HPG","MBB","GMD","FPT"].map(t=>({folder:"B",ticker:t,title:`${t} — Financial Model & Valuation`})),
+    {folder:"B",ticker:"PORT",title:"Portfolio Analysis",sector:"Portfolio"},
+    {folder:"C",ticker:"MACRO",title:"Monthly Macroeconomic Report",sector:"Macroeconomics"},
+    {folder:"C",ticker:"MACRO",title:"Monetary Market Research",sector:"Macroeconomics"},
+    {folder:"C",ticker:"THEME",title:"Thematic Deep-Dive Report",sector:"Macroeconomics"}
+  ]
+};
+const SECTOR={HPG:"Building Materials",CTD:"Construction",VCG:"Construction",MBB:"Banking",VPB:"Banking",GMD:"Port & Logistics",GEX:"Energy",PLX:"Energy",OIL:"Energy",FPT:"Technology"};
+const LV={Basic:33,Intermediate:64,Advanced:90};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+DATA.docs.forEach(d=>{d.sector=d.sector||SECTOR[d.ticker]||"Macroeconomics";d.type=DATA.folders.find(f=>f.id===d.folder).type});
+
+/* ================= RENDER ================= */
+$("#jobs").innerHTML=DATA.jobs.map(j=>`<details class="job ${j.current?"cur":""}" ${j.current?"open":""}>
+<summary><div><span class="when">${esc(j.when)}</span><h3>${esc(j.title)}${j.current?'<span class="tag">Current</span>':""}</h3><div class="org">${esc(j.org)}${j.sub?" · "+esc(j.sub):""}</div></div><span class="tog"></span></summary>
+<div class="body">${j.secs.map(([h,p])=>`<div class="sec"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("")}
+${j.cov?`<div class="sec"><b>Coverage</b>${j.cov.map(([s,t])=>`<div style="font-size:14px;margin-top:6px"><span style="color:var(--muted)">${esc(s)}:</span> ${t.split(" ").map(x=>`<span class="tk">${esc(x)}</span>`).join("")}</div>`).join("")}</div>`:""}</div></details>`).join("");
+
+$("#certs").innerHTML=DATA.certs.map(c=>`<li><b>${esc(c.name)}</b><span class="st ${c.ok?"ok":""}">${esc(c.st)}</span><small>${esc(c.by)}</small></li>`).join("");
+$("#skills").innerHTML=Object.entries(DATA.skills).map(([g,l])=>`<div class="skg"><div style="font-size:13px;color:var(--muted);margin-bottom:4px">${esc(g)}</div>${l.map(([n,v])=>`<div class="sk"><span>${esc(n)}</span><em>${esc(v)}</em><div class="bar"><i class="${v==="Advanced"?"adv":""}" data-w="${LV[v]}"></i></div></div>`).join("")}</div>`).join("");
+
+$("#folderBtns").innerHTML=DATA.folders.map(f=>`<a class="fbtn" href="#portfolio-${f.id.toLowerCase()}"><span class="fid">Folder ${f.id}</span><span>${esc(f.name)}</span><em>${DATA.docs.filter(d=>d.folder===f.id).length} entries →</em></a>`).join("");
+
+const sectors=[...new Set(DATA.docs.map(d=>d.sector))].sort();
+$("#fs").innerHTML='<option value="">All sectors</option>'+sectors.map(s=>`<option>${esc(s)}</option>`).join("");
+$("#ft").innerHTML='<option value="">All types</option>'+DATA.folders.map(f=>`<option>${esc(f.type)}</option>`).join("");
+
+/* ================= LIBRARY ================= */
+let st={folder:null,q:"",sector:"",type:""};
+const renderDocs=()=>{
+  const q=st.q.trim().toLowerCase();
+  const list=DATA.docs.filter(d=>(!st.folder||d.folder===st.folder)&&(!st.sector||d.sector===st.sector)&&(!st.type||d.type===st.type)&&(!q||d.ticker.toLowerCase().includes(q)||d.title.toLowerCase().includes(q)));
+  const total=DATA.docs.filter(d=>!st.folder||d.folder===st.folder).length;
+  $("#count").textContent=`${list.length} of ${total} entries`+(list.some(d=>!d.file)?" · Entries marked Placeholder are awaiting their PDF / Excel files.":"");
+  if(!list.length){$("#results").innerHTML='<div class="state"><b>No documents match these filters</b>Try another ticker, or reset the sector and type filters.</div>';return}
+  $("#results").innerHTML='<div class="grid">'+list.map(d=>`<article class="rc">
+   <div class="top"><span class="tk">${esc(d.ticker)}</span>${d.file?"":'<span class="phl">Placeholder</span>'}</div>
+   <h3>${esc(d.title)}</h3>
+   <dl class="meta"><dt>Sector</dt><dd>${esc(d.sector)}</dd><dt>Type</dt><dd>${esc(d.type)}</dd><dt>Published</dt><dd>${esc(d.date||"Pending upload")}</dd></dl>
+   <div class="acts"><button class="btn" type="button" data-pv="${DATA.docs.indexOf(d)}">Preview</button>${d.file?`<a class="btn" href="${esc(d.file)}" download target="_blank" rel="noopener">${/\.xlsx?m?$/i.test(d.file)?"Excel":"PDF"} ↓</a>`:`<button class="btn" type="button" disabled title="File not yet uploaded">${d.folder==="B"?"Excel":"PDF"} ↓</button>`}</div></article>`).join("")+'</div>';
+};
+const openFolder=id=>{
+  const f=DATA.folders.find(x=>x.id===id);
+  st={folder:id,q:"",sector:"",type:""};$("#q").value="";$("#fs").value="";$("#ft").value="";
+  $("#fTitle").textContent=`Folder ${f.id} — ${f.name}`;$("#fDesc").textContent=f.desc;
+  $("#pfHome").hidden=true;$("#pfFolder").hidden=false;
+  $("#results").innerHTML='<div class="grid">'+'<div class="skel"></div>'.repeat(3)+'</div>';$("#count").textContent="Loading documents…";
+  setTimeout(()=>{try{renderDocs()}catch(e){$("#results").innerHTML='<div class="state"><b>Documents could not be loaded</b>Please refresh and try again.</div>'}},300);
+};
+$("#q").addEventListener("input",e=>{st.q=e.target.value;renderDocs()});
+$("#fs").addEventListener("change",e=>{st.sector=e.target.value;renderDocs()});
+$("#ft").addEventListener("change",e=>{st.type=e.target.value;renderDocs()});
+$("#backBtn").addEventListener("click",()=>{location.hash="portfolio"});
+$("#results").addEventListener("click",e=>{const b=e.target.closest("[data-pv]");if(!b)return;const d=DATA.docs[+b.dataset.pv];
+  $("#mTitle").textContent=d.title;
+  $("#mBody").innerHTML=d.file&&!/\.pdf$/i.test(d.file)?`<div><b style="display:block;color:var(--ink);font-weight:500;margin-bottom:6px">Preview is available for PDF only</b>Use the download button to open this Excel model.</div>`:d.file?`<iframe src="${esc(d.file)}" style="width:100%;height:60vh;border:0"></iframe>`:'<div><b style="display:block;color:var(--ink);font-weight:500;margin-bottom:6px">Preview not available yet</b>This is a placeholder entry. The document will appear here once the file is uploaded.</div>';
+  $("#modal").classList.add("open");$("#mClose").focus()});
+const closeM=()=>$("#modal").classList.remove("open");
+$("#mClose").addEventListener("click",closeM);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+
+/* ================= ROUTER: one page per menu item ================= */
+const PAGES=["introduction","education","experience","certificates","portfolio","personal"];
+const route=()=>{
+  const h=(location.hash||"").slice(1).toLowerCase();
+  const m=h.match(/^portfolio-([abc])$/);
+  const page=m?"portfolio":(PAGES.includes(h)?h:"introduction");
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+page));
+  document.querySelectorAll("#menu a").forEach(a=>{const on=a.getAttribute("href")==="#"+page;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  if(page==="portfolio"){m?openFolder(m[1].toUpperCase()):($("#pfHome").hidden=false,$("#pfFolder").hidden=true)}
+  if(page==="certificates")requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%"));
+  else document.querySelectorAll(".bar i").forEach(b=>b.style.width="0");
+  window.scrollTo(0,0);
+};
+window.addEventListener("hashchange",route);
+route();
+
+$("#copyBtn").addEventListener("click",async()=>{const t=$("#toast");try{await navigator.clipboard.writeText("nguyennauy25042003@gmail.com");t.textContent="Email copied to clipboard."}catch(e){t.textContent="Copy not available — email: nguyennauy25042003@gmail.com"}setTimeout(()=>t.textContent="",3500)});
+$("#yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
